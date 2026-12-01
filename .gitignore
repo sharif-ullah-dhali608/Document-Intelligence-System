@@ -9,6 +9,7 @@ Thumbs.db
 .env
 .env.*
 **/application-local.properties
+docs/TESTING_GUIDE.md
 
 # Java / Maven (Backend)
 **/target/

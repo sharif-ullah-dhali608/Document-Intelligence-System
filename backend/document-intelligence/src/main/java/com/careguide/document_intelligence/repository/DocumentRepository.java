@@ -18,6 +18,10 @@ public interface DocumentRepository extends MongoRepository<Document, String> {
 
     List<Document> findByStructuredDataInvoiceNumber(String invoiceNumber);
 
+    List<Document> findByFileTypeInAndStatus(List<String> fileTypes, Document.ProcessingStatus status);
+
+    List<Document> findByEmbeddingIsNotNull();
+
     @Query("{ '$or': [ " +
            "{ 'fileName': { '$regex': ?0, '$options': 'i' } }, " +
            "{ 'extractedText': { '$regex': ?0, '$options': 'i' } }, " +

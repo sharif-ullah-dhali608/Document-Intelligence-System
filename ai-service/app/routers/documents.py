@@ -2,10 +2,12 @@ from fastapi import APIRouter, File, Query, UploadFile
 
 from app.schemas.document import (
     DocumentProcessResponse,
+    EmbedRequest,
+    EmbedResponse,
     InvoiceExtractRequest,
     InvoiceExtractResponse,
 )
-from app.services.ai_extractor import extract_invoice_with_ai
+from app.services.ai_extractor import embed_text_with_ai, extract_invoice_with_ai
 from app.services.document_processor import process_document
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
@@ -44,3 +46,9 @@ async def process_and_extract_document(
     doc_result.extraction_method = ai_result.extraction_method
     doc_result.warnings.extend(ai_result.warnings)
     return doc_result
+
+
+@router.post("/embed", response_model=EmbedResponse)
+def embed_text(request: EmbedRequest) -> EmbedResponse:
+    embedding, warnings = embed_text_with_ai(request.text)
+    return EmbedResponse(embedding=embedding, warnings=warnings)

@@ -34,6 +34,15 @@ class InvoiceExtractResponse(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+class EmbedRequest(BaseModel):
+    text: str
+
+
+class EmbedResponse(BaseModel):
+    embedding: list[float] | None = None
+    warnings: list[str] = Field(default_factory=list)
+
+
 class DocumentProcessResponse(BaseModel):
     file_name: str
     file_type: str

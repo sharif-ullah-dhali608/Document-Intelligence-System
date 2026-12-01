@@ -9,10 +9,10 @@
 
 | Area | Status | Notes |
 | :--- | :--- | :--- |
-| **Backend Core & MongoDB Atlas** | In Progress (Foundation Done) | Upload, Status, Search, Manual Correction, Reprocess APIs + MongoDB Atlas connected |
-| **AI Service (`ai-service`)** | In Progress (Task 1 & 2 Done) | FastAPI app + PDF/OCR/Excel/CSV parsers + Gemini structured JSON & embeddings (`11/11` pytest passing) |
+| **Backend Core & MongoDB Atlas** | Done (Tasks 3, 4, 5) | Upload, Status, Keyword & Semantic Search, Manual Correction, Reprocess, Cross-Verification, AI Service integration |
+| **AI Service (`ai-service`)** | Done (Tasks 1 & 2) | FastAPI app + PDF/OCR/Excel/CSV parsers + Gemini structured JSON & embeddings (`12/12` pytest passing) |
 | **Frontend (`frontend`)** | Starter Only | Vite + React template initialized |
-| **Testing & Evaluation** | In Progress | Backend `1/1` test + AI Service `11/11` tests passing |
+| **Testing & Evaluation** | In Progress | Backend `5/5` tests + AI Service `12/12` tests passing |
 | **Docs & Deliverables** | In Progress | `README.md`, `.gitignore`, `docs/PROJECT_PROGRESS.md` created |
 
 ---
@@ -45,8 +45,8 @@
 - [x] Math consistency checks (`subtotal + tax == total`, `sum(lineItems.amount) == subtotal`)
 - [x] Duplicate `invoiceNumber` detection in MongoDB
 - [x] `needsManualReview` flag and `validationErrors` list stored on `Document`
-- [ ] **PDF ↔ PDF cross-verification**
-- [ ] **PDF ↔ Excel/CSV cross-verification**
+- [x] **PDF ↔ PDF cross-verification** (total & supplier mismatch detection across matching invoice numbers)
+- [x] **PDF ↔ Excel/CSV cross-verification** (matching invoice rows in completed spreadsheets)
 
 ---
 
@@ -55,19 +55,18 @@
 - [x] `GET /api/documents` — List & filter by `status`, `keyword`, `needsReview`
 - [x] `GET /api/documents/{id}` — Get full document & extracted results
 - [x] `GET /api/documents/{id}/status` — Get processing status
-- [x] `PATCH /api/documents/{id}` — Manual correction with re-validation
+- [x] `PATCH /api/documents/{id}` — Manual correction with re-validation & cross-verification
 - [x] `POST /api/documents/{id}/reprocess` — Failed-job reprocessing
-- [x] `@EnableAsync` background processing skeleton (`DocumentService.processDocumentAsync`)
-- [ ] Connect `processDocumentAsync` to Python `ai-service` via HTTP (`RestClient`)
-- [ ] *(Optional)* `DELETE /api/documents/{id}` and original file preview/download endpoint
+- [x] `POST /api/documents/{id}/cross-verify` & `DELETE /api/documents/{id}`
+- [x] `@EnableAsync` background processing connected to Python `ai-service` via `RestClient` (`/api/v1/documents/process`)
 
 ---
 
 ### Task 5 — Database and Search (`backend` + MongoDB Atlas)
-- [x] MongoDB Atlas connected (`spring.mongodb.uri` in `application.properties`)
+- [x] MongoDB Atlas connected (`spring.mongodb.uri` in `application.properties` / `application-local.properties`)
 - [x] `Document` collection schema (`metadata`, `status`, `extractedText`, `structuredData`, `validationErrors`, `needsManualReview`, `processingHistory`, `embedding`)
 - [x] Keyword-based search (`DocumentRepository.searchByKeyword` regex across filename, extracted text, invoice number, supplier, customer)
-- [ ] Semantic search endpoint (`GET /api/documents/search/semantic?q=...` using embeddings / vector similarity)
+- [x] Semantic search endpoint (`GET /api/documents/search/semantic?q=...` using cosine similarity over embeddings with keyword fallback)
 
 ---
 

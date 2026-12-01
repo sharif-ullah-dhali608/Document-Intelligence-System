@@ -75,6 +75,7 @@ AI Service endpoints (`http://localhost:8000`):
 - `POST /api/v1/documents/extract` — Extract raw text from PDF, image, Excel, or CSV
 - `POST /api/v1/documents/extract-invoice` — Extract structured invoice JSON & embedding from text
 - `POST /api/v1/documents/process` — Full pipeline: upload file -> text/OCR -> structured invoice JSON & embedding
+- `POST /api/v1/documents/embed` — Generate vector embedding for semantic search queries
 
 Run AI Service tests:
 ```bash
@@ -99,10 +100,15 @@ Base URL: `http://localhost:8080/api/documents`
 | :--- | :--- | :--- |
 | `POST` | `/api/documents/upload` | Upload one or more files (`multipart/form-data`, key: `files`) |
 | `GET` | `/api/documents` | List documents (optional query params: `status`, `keyword`, `needsReview`) |
+| `GET` | `/api/documents/search` | Keyword search (`q`) across filename, extracted text, invoice number, supplier, customer |
+| `GET` | `/api/documents/search/semantic` | Semantic search (`q`, optional `limit`) using vector embeddings with keyword fallback |
 | `GET` | `/api/documents/{id}` | Get full document details and extracted data |
 | `GET` | `/api/documents/{id}/status` | Get processing status of a document |
-| `PATCH` | `/api/documents/{id}` | Submit manual corrections for extracted invoice fields & re-validate |
+| `GET` | `/api/documents/{id}/results` | Get extracted text, structured data, and validation errors |
+| `PATCH` / `PUT` | `/api/documents/{id}` or `/api/documents/{id}/corrections` | Submit manual corrections for extracted invoice fields & re-validate |
 | `POST` | `/api/documents/{id}/reprocess` | Reprocess a failed or existing document |
+| `POST` | `/api/documents/{id}/cross-verify` | Run PDF↔PDF and PDF↔Excel/CSV cross-verification |
+| `DELETE` | `/api/documents/{id}` | Delete a document and its stored file |
 
 Supported file formats: `PDF`, `JPG`, `JPEG`, `PNG`, `TIFF`, `XLSX`, `XLS`, `CSV`.
 

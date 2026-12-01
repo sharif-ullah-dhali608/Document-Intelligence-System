@@ -110,3 +110,29 @@ def extract_invoice_with_ai(
         extraction_method=extraction_method,
         warnings=warnings,
     )
+
+
+def embed_text_with_ai(text: str, client: Any | None = None) -> tuple[list[float] | None, list[str]]:
+    """Generate a vector embedding for search queries or short text."""
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return None, ["No text provided for embedding"]
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if client is None and not api_key:
+        return None, ["GEMINI_API_KEY is not set; skipped embedding"]
+
+    active_client = client or genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(timeout=20000),
+    )
+    try:
+        embed_resp = active_client.models.embed_content(
+            model=DEFAULT_EMBEDDING_MODEL,
+            contents=cleaned[:MAX_EMBEDDING_CHARS],
+        )
+        if embed_resp.embeddings:
+            return list(embed_resp.embeddings[0].values), []
+        return None, ["Embedding model returned empty result"]
+    except Exception as exc:
+        return None, [f"Embedding generation failed: {exc}"]

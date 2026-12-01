@@ -134,3 +134,15 @@ def test_process_endpoint_full_pipeline(monkeypatch) -> None:
     assert body["structured_data"]["invoice_number"] == "INV-777"
     assert body["structured_data"]["total"] == 115.0
     assert body["embedding"] == [0.1, 0.2, 0.3]
+
+
+def test_embed_endpoint(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "app.routers.documents.embed_text_with_ai",
+        lambda text: ([0.5, 0.6, 0.7], []),
+    )
+    response = client.post("/api/v1/documents/embed", json={"text": "watch invoice"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["embedding"] == [0.5, 0.6, 0.7]
+    assert body["warnings"] == []
