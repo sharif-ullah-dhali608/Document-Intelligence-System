@@ -10,10 +10,10 @@
 | Area | Status | Notes |
 | :--- | :--- | :--- |
 | **Backend Core & MongoDB Atlas** | In Progress (Foundation Done) | Upload, Status, Search, Manual Correction, Reprocess APIs + MongoDB Atlas connected |
-| **AI Service (`ai-service`)** | Not Started | Folder structure (`routers/`, `schemas/`, `services/`) ready |
+| **AI Service (`ai-service`)** | In Progress (Task 1 & 2 Done) | FastAPI app + PDF/OCR/Excel/CSV parsers + Gemini structured JSON & embeddings (`11/11` pytest passing) |
 | **Frontend (`frontend`)** | Starter Only | Vite + React template initialized |
-| **Testing & Evaluation** | Initial | `DocumentIntelligenceApplicationTests.contextLoads()` passing |
-| **Docs & Deliverables** | In Progress | `docs/PROJECT_PROGRESS.md` created |
+| **Testing & Evaluation** | In Progress | Backend `1/1` test + AI Service `11/11` tests passing |
+| **Docs & Deliverables** | In Progress | `README.md`, `.gitignore`, `docs/PROJECT_PROGRESS.md` created |
 
 ---
 
@@ -21,19 +21,21 @@
 
 ### Task 1 — Document Processing (`ai-service`)
 - [x] `ai-service/app/` folder structure (`routers/`, `schemas/`, `services/`) created
-- [ ] Set up Python virtual environment, FastAPI app, and dependencies (`requirements.txt`)
-- [ ] Digital PDF text extraction (handle multi-page PDFs ~1000 pages safely via streaming/chunking)
-- [ ] OCR pipeline for scanned PDFs & images (`JPG`, `PNG`, `TIFF`) with preprocessing for poor image quality
-- [ ] Spreadsheet parsing (`XLSX`, `XLS`, `CSV`) including multiple sheets
-- [ ] Corrupted / unreadable file handling (graceful failure reporting without crashing)
+- [x] Set up Python virtual environment (`.venv`), FastAPI app (`app/main.py`), and dependencies (`requirements.txt`)
+- [x] Digital PDF text extraction (`pymupdf` page-by-page iteration for large multi-page PDFs)
+- [x] OCR pipeline for scanned PDFs & images (`JPG`, `PNG`, `TIFF` via `pytesseract` + `Pillow` grayscale/autocontrast/upscale preprocessing) *(note: requires `tesseract` system binary for live OCR)*
+- [x] Spreadsheet parsing (`XLSX`, `XLS`, `CSV` via `pandas` + `openpyxl`/`xlrd`, including multiple sheets)
+- [x] Corrupted / unsupported / empty file handling (graceful `FAILED` response with error message)
+- [x] `POST /api/v1/documents/extract` & `GET /health` endpoints + `pytest` suite (`6/6` passing)
 
 ---
 
 ### Task 2 — AI Information Extraction (`ai-service`)
-- [ ] Define Pydantic output schema (`invoice_number`, `invoice_date`, `supplier_name`, `customer_name`, `subtotal`, `tax`, `total`, `currency`, `line_items`)
-- [ ] Integrate LLM API for structured JSON extraction
-- [ ] Enforce strict "no hallucination / no invented values" rule (return `null` when missing or uncertain)
-- [ ] Generate text embeddings for semantic search
+- [x] Define Pydantic output schema (`invoice_number`, `invoice_date`, `supplier_name`, `customer_name`, `subtotal`, `tax`, `total`, `currency`, `line_items`)
+- [x] Integrate Gemini API (`google-genai`) for structured JSON extraction (`app/services/ai_extractor.py`)
+- [x] Enforce strict "no hallucination / no invented values" rule (return `null` when missing or uncertain)
+- [x] Generate text embeddings (`gemini-embedding-001`) for semantic search
+- [x] Expose `POST /api/v1/documents/extract-invoice` and `POST /api/v1/documents/process` endpoints (`11/11` pytest passing)
 
 ---
 

@@ -22,7 +22,7 @@ document-intelligence-system/
 
 - **Backend:** Java 21, Spring Boot 4.2.0, Spring Data MongoDB, Lombok, Maven
 - **Database:** MongoDB Atlas (`doc_intelligence`)
-- **AI Service:** Python, FastAPI *(in progress)*
+- **AI Service:** Python 3.13, FastAPI, PyMuPDF, Pillow, pytesseract, pandas, openpyxl, xlrd, Google GenAI (`gemini-3.8-flash` & `gemini-embedding-001`)
 - **Frontend:** React, Vite *(starter initialized)*
 
 ---
@@ -60,7 +60,29 @@ cd backend/document-intelligence
 ./mvnw test
 ```
 
-### 3. Frontend (`frontend`)
+### 3. AI Service (`ai-service`)
+```bash
+cd ai-service
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+export GEMINI_API_KEY="your-gemini-api-key"
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+*(For live OCR on scanned PDFs/images, install Tesseract OCR on macOS: `brew install tesseract`.)*
+
+AI Service endpoints (`http://localhost:8000`):
+- `GET /health` — Health check
+- `POST /api/v1/documents/extract` — Extract raw text from PDF, image, Excel, or CSV
+- `POST /api/v1/documents/extract-invoice` — Extract structured invoice JSON & embedding from text
+- `POST /api/v1/documents/process` — Full pipeline: upload file -> text/OCR -> structured invoice JSON & embedding
+
+Run AI Service tests:
+```bash
+cd ai-service
+.venv/bin/pytest -v
+```
+
+### 4. Frontend (`frontend`)
 ```bash
 cd frontend
 npm install
