@@ -1,0 +1,91 @@
+# AI-Powered Document Intelligence System
+
+An automated document processing, AI information extraction, validation, and search system for business financial documents (invoices, receipts, scanned PDFs, images, Excel spreadsheets, and CSV files).
+
+---
+
+## Architecture Overview
+
+```text
+document-intelligence-system/
+├── backend/
+│   └── document-intelligence/   # Spring Boot 4.2.0 (Java 21) REST API + MongoDB Atlas
+├── ai-service/                  # Python FastAPI service for OCR, PDF/Excel parsing & LLM extraction
+├── frontend/                    # React + Vite web interface
+└── docs/
+    └── PROJECT_PROGRESS.md      # Step-by-step assignment progress & checklist
+```
+
+---
+
+## Tech Stack
+
+- **Backend:** Java 21, Spring Boot 4.2.0, Spring Data MongoDB, Lombok, Maven
+- **Database:** MongoDB Atlas (`doc_intelligence`)
+- **AI Service:** Python, FastAPI *(in progress)*
+- **Frontend:** React, Vite *(starter initialized)*
+
+---
+
+## Setup & Running Locally
+
+### 1. Prerequisites
+- Java 21+
+- Maven Wrapper (`./mvnw`, included)
+- Node.js 18+ & npm
+- Python 3.10+ (for `ai-service`)
+- MongoDB Atlas connection URI
+
+### 2. Backend (`backend/document-intelligence`)
+
+Configure MongoDB in `backend/document-intelligence/src/main/resources/application.properties` (or via environment variable `SPRING_MONGODB_URI`):
+
+```properties
+spring.application.name=document-intelligence
+spring.mongodb.uri=mongodb+srv://<username>:<password>@<cluster-url>/doc_intelligence?retryWrites=true&w=majority
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=100MB
+app.upload.dir=uploads
+```
+
+Run the backend:
+```bash
+cd backend/document-intelligence
+./mvnw spring-boot:run
+```
+
+Run backend tests:
+```bash
+cd backend/document-intelligence
+./mvnw test
+```
+
+### 3. Frontend (`frontend`)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## Backend REST API Endpoints
+
+Base URL: `http://localhost:8080/api/documents`
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/documents/upload` | Upload one or more files (`multipart/form-data`, key: `files`) |
+| `GET` | `/api/documents` | List documents (optional query params: `status`, `keyword`, `needsReview`) |
+| `GET` | `/api/documents/{id}` | Get full document details and extracted data |
+| `GET` | `/api/documents/{id}/status` | Get processing status of a document |
+| `PATCH` | `/api/documents/{id}` | Submit manual corrections for extracted invoice fields & re-validate |
+| `POST` | `/api/documents/{id}/reprocess` | Reprocess a failed or existing document |
+
+Supported file formats: `PDF`, `JPG`, `JPEG`, `PNG`, `TIFF`, `XLSX`, `XLS`, `CSV`.
+
+---
+
+## Project Progress
+
+See [docs/PROJECT_PROGRESS.md](docs/PROJECT_PROGRESS.md) for the detailed task-by-task checklist aligned with the assignment requirements.

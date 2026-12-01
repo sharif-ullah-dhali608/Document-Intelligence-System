@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Environment & Secrets
+.env
+.env.*
+**/application-local.properties
+
+# Java / Maven (Backend)
+**/target/
+*.jar
+*.war
+*.log
+
+# Uploaded files
+uploads/
+**/uploads/
+
+# Python (AI Service)
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / React (Frontend)
+**/node_modules/
+**/dist/
+**/build/
