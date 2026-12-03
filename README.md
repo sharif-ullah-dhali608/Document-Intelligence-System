@@ -23,7 +23,7 @@ document-intelligence-system/
 - **Backend:** Java 21, Spring Boot 4.2.0, Spring Data MongoDB, Lombok, Maven
 - **Database:** MongoDB Atlas (`doc_intelligence`)
 - **AI Service:** Python 3.13, FastAPI, PyMuPDF, Pillow, pytesseract, pandas, openpyxl, xlrd, Google GenAI (`gemini-3.8-flash` & `gemini-embedding-001`)
-- **Frontend:** React, Vite *(starter initialized)*
+- **Frontend:** React 19, Vite 8, Lucide Icons (`http://localhost:5173` with `/api` proxy to `:8080`)
 
 ---
 
@@ -114,6 +114,8 @@ Supported file formats: `PDF`, `JPG`, `JPEG`, `PNG`, `TIFF`, `XLSX`, `XLS`, `CSV
 
 ---
 
-## Project Progress
+## Documentation & Deliverables
 
-See [docs/PROJECT_PROGRESS.md](docs/PROJECT_PROGRESS.md) for the detailed task-by-task checklist aligned with the assignment requirements.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System architecture diagram, MongoDB schema, AI prompts & disclosure
+- [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md) — Automated test results & labeled dataset evaluation metrics
+- [docs/PROJECT_PROGRESS.md](docs/PROJECT_PROGRESS.md) — Task-by-task implementation checklist

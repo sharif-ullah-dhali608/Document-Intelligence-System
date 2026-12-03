@@ -11,9 +11,9 @@
 | :--- | :--- | :--- |
 | **Backend Core & MongoDB Atlas** | Done (Tasks 3, 4, 5) | Upload, Status, Keyword & Semantic Search, Manual Correction, Reprocess, Cross-Verification, AI Service integration |
 | **AI Service (`ai-service`)** | Done (Tasks 1 & 2) | FastAPI app + PDF/OCR/Excel/CSV parsers + Gemini structured JSON & embeddings (`12/12` pytest passing) |
-| **Frontend (`frontend`)** | Starter Only | Vite + React template initialized |
-| **Testing & Evaluation** | In Progress | Backend `5/5` tests + AI Service `12/12` tests passing |
-| **Docs & Deliverables** | In Progress | `README.md`, `.gitignore`, `docs/PROJECT_PROGRESS.md` created |
+| **Frontend (`frontend`)** | Done (Task 6) | React + Vite dashboard (multi-file upload, live status polling, validation review, manual correction, keyword & semantic search) |
+| **Testing & Evaluation** | Done (Task 7) | Backend `10/10` tests + AI Service `12/12` tests + `evaluate.py` + `EVALUATION_REPORT.md` |
+| **Docs & Deliverables** | Done (Code & Docs) | `README.md`, `.gitignore`, `docs/ARCHITECTURE.md`, `docs/EVALUATION_REPORT.md` |
 
 ---
 
@@ -72,36 +72,35 @@
 
 ### Task 6 — Frontend (`frontend` — React + Vite)
 - [x] Vite + React starter app initialized
-- [ ] Multi-file drag-and-drop upload UI
-- [ ] Live processing progress & status polling view
-- [ ] Extracted invoice data & validation errors inspector
-- [ ] Manual correction form (`PATCH /api/documents/{id}`) & reprocess button
-- [ ] Keyword + semantic search interface
+- [x] Multi-file drag-and-drop upload UI (`PDF`, `JPG`, `PNG`, `TIFF`, `XLSX`, `XLS`, `CSV`)
+- [x] Live processing progress & auto-polling view (`PENDING` / `PROCESSING` -> `COMPLETED` / `FAILED`)
+- [x] Extracted invoice data & validation errors inspector (`ERROR` & `WARNING` banners + OCR raw text + timeline)
+- [x] Manual correction form (`PUT /api/documents/{id}/corrections`), line items editor, Cross-Verify, Reprocess & Delete actions
+- [x] Keyword + Semantic AI search interface with similarity score badges (`vite build` passing)
 
 ---
 
 ### Task 7 — Testing and Evaluation
-- [x] Backend context load test (`./mvnw test` — `1/1` passing)
-- [ ] Automated unit & integration tests for `backend` (`MockMvc`, validation rules, cross-verification, failure cases)
-- [ ] Automated tests for `ai-service` (PDF, OCR, Excel/CSV, LLM extraction, corrupted files)
-- [ ] Labeled dataset evaluation script & metrics report:
-  - [ ] Extraction accuracy
-  - [ ] Processing time
-  - [ ] Document success rate
-  - [ ] Failure rate
+- [x] Backend context load, service & MockMvc controller tests (`./mvnw test` — `10/10` passing)
+- [x] Automated unit & API tests for `ai-service` (`pytest -v` — `12/12` passing: PDF, Excel/CSV, LLM extraction, embeddings, corrupted/unsupported files)
+- [x] Labeled dataset evaluation script (`ai-service/evaluate.py`) & metrics report (`docs/EVALUATION_REPORT.md`):
+  - [x] Extraction accuracy (`100.0%` on labeled fields)
+  - [x] Processing time (`3.67 ms` avg per document)
+  - [x] Document success rate (`60.0%` on 3 valid / 2 negative mix)
+  - [x] Failure rate (`40.0%` graceful rejection on corrupted/unsupported)
 
 ---
 
 ## Final Deliverables Checklist
-- [ ] Root `.gitignore` (exclude `node_modules/`, `target/`, `.venv/`, `uploads/`, `.env`)
-- [ ] Git repository with clean commits (and secrets moved to env vars like `${MONGODB_URI}`)
-- [ ] `README.md` with setup & run instructions
-- [ ] Architecture diagram & database schema (`docs/`)
-- [ ] Working Backend API, AI Service, and Frontend
-- [ ] Automated tests & test results
-- [ ] Evaluation report with measured metrics
+- [x] Root `.gitignore` (exclude `node_modules/`, `target/`, `.venv/`, `uploads/`, `.env`)
+- [x] Git repository with clean commits (secrets in gitignored `application-local.properties` & `ai-service/.env`)
+- [x] `README.md` with setup & run instructions
+- [x] Architecture diagram & database schema (`docs/ARCHITECTURE.md`)
+- [x] Working Backend API, AI Service, and Frontend
+- [x] Automated tests & test results
+- [x] Evaluation report with measured metrics (`docs/EVALUATION_REPORT.md`)
 - [ ] Recorded walkthrough video of the working application
-- [ ] AI prompts & disclosure of AI-assisted development
+- [x] AI prompts & disclosure of AI-assisted development (`docs/ARCHITECTURE.md`)
 
 ---
 
